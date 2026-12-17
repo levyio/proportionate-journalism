@@ -20,7 +20,7 @@ const meta={version,snapshot,unit}
 const subjects=Object.keys(dictionary).sort()
 const index={...meta,method:'https://github.com/levyio/proportionate-journalism/blob/main/METHODS.md',episodes:'episodes.json',review_codes:'review-codes.json',
   counts:'n counts sampled listings. title and summary count listings with a match in each field. both counts their union once. A zero is a measured absence of indexed terms in the sample only.',
-  news:'news.json',subjects:{},outlets:{},programmes:{}}
+  news:'news.json',inventory:'inventory.json',patterns:'patterns.json',subjects:{},outlets:{},programmes:{}}
 const news = {
   ...meta, status:'provisional', sample:data.sample, language:data.language,
   limitations:data.limitations + ' This convenience sample of international services cannot represent a national media system or establish intent.',
@@ -66,3 +66,26 @@ for(const field of ['outlet','programme']){
 await write(index.news,news)
 await write('index.json',index)
 console.log(rows.length+' source records, '+subjects.length+' subject endpoints and '+Object.keys(index.programmes).length+' programmes.')
+
+import {inventory, rollup, tracker} from './inventory.mjs'
+const loadData = async file => JSON.parse(await readFile(new URL(file,source),'utf8'))
+const log = inventory(await loadData('outlet-log.json'), outlets, directory, rows)
+const labels = await loadData('listing-topics.json')
+const periods = rollup(rows, labels, outlets)
+await write('inventory.json',{version,unit:'service',coverage:'Observed divided by expected in a documented day. Null means unknown.',outlets:log})
+await write('patterns.json',{...meta,status:'provisional',edition:'2026-12-18',
+  method:'AI-assisted primary subject from project listing labels only. Null topic means unresolved. Null outlet pools all sampled listings. Missing periods are unobserved.',
+  periods})
+await writeFile(new URL('../OUTLETS.md',source),tracker(log))
+const report = ['# Topics by day, month and year','',
+  'Provisional AI grouping of short project labels. Each listing gets one primary topic or remains unresolved. Only observed dates appear. A single item can account for an entire day.','',
+  '[Method and limits](PATTERNS.md) · [Per-outlet JSON and IDs](site/api/v1/patterns.json) · [Source listings](data/episodes.json)','']
+for (const [label,len] of [['Day',10],['Month',7],['Year',4]]) {
+  report.push('## '+label,'','Period | Days observed | Services | Listings | Primary topics by count and share','---|---:|---:|---:|---')
+  for(const p of periods.filter(p=>p.outlet===null && p.period.length===len).reverse()){
+    const topics=p.topics.map(t=>(t.topic??'Unresolved')+' '+t.count+' ('+t.pct+'%)')
+    report.push([p.period,p.observed_days,p.services,p.n,topics.join(' · ')].join(' | '))
+  }
+  report.push('')
+}
+await writeFile(new URL('../DAILY.md',source),report.join('\n'))

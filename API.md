@@ -84,3 +84,11 @@ print(by_base.get("QA"))
 - A listing matching in either or both fields counts once in `both`. Each outlet with any matching listing counts once among outlets with eligible listings. The pie splits matched and unmatched for one subject. Overlapping subjects cannot be added.
 - Join `months[].ids` to `episodes.json` rows by `id`, then `outlet` to registry `name`. Months reflect observed dates only. For custom filters use [news-core.mjs](site/news-core.mjs). The CSV contains all eligible rows including non-matches.
 - Review forms run locally. No viewing history or private review records enter this API. A reviewed edition changes only when the catalogue is rebuilt and published.
+
+## Inventory and topic summaries
+
+The GitHub edition adds two snapshot resources to the index. [inventory.json](site/api/v1/inventory.json) lists services, verification dates and measured capture where available. [patterns.json](site/api/v1/patterns.json) contains pooled and per-service records for each observed day, month and year. See [the definitions](PATTERNS.md).
+
+Use the raw GitHub files from a common revision. For example, [download the current patterns](https://raw.githubusercontent.com/levyio/proportionate-journalism/main/site/api/v1/patterns.json). Hosted mirrors may lag this repository.
+
+Filter `periods` by `outlet` (service ID or null for all) and `period` (YYYY-MM-DD, YYYY-MM or YYYY). Each row reports observed days, number of services, sample size and topic counts with listing IDs. Join IDs to `episodes.json`. A null topic is unresolved. A missing period has no observations. Never add pooled rows to their constituents.

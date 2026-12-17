@@ -20,6 +20,12 @@ After download, open **START.html** for the three choices. Nothing is scheduled 
 
 In about three minutes, compare one title and description with the linked source. You can mark either field uncertain. The shared results help identify possible corrections for human review. A separate, optional one-tap question lets you help shape the website.
 
+## Five minutes to add one news outlet
+
+[Starter issue #6](https://github.com/levyio/proportionate-journalism/issues/6) · [Check the tracker](OUTLETS.md) · [Submit an outlet](https://github.com/levyio/proportionate-journalism/issues/new?template=outlet.md) · [Explore daily patterns](DAILY.md)
+
+Pick a local service in any language. Find its official page and one news archive or schedule. Record what you could verify and what is missing. [Plain-text handoffs are welcome](PATTERNS.md). This recurring invitation stays separate from the single-assignment queue.
+
 ## Start with news
 
 **[Open the news coverage atlas](https://open-effort.wavy-pig-4131.chatgpt.site/news.html)** · [JSON API](API.md#news-by-outlet-base) · [Rebuild the pilot](BUILD.md)
