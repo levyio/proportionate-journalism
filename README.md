@@ -20,6 +20,18 @@ After download, open **START.html** for the three choices. Nothing is scheduled 
 
 In about three minutes, compare one title and description with the linked source. You can mark either field uncertain. The shared results help identify possible corrections for human review. A separate, optional one-tap question lets you help shape the website.
 
+## Start with news
+
+**[Open the news coverage atlas](https://open-effort.wavy-pig-4131.chatgpt.site/news.html)** · [JSON API](API.md#news-by-outlet-base) · [Rebuild the pilot](BUILD.md)
+
+Choose the base of an outlet and the place mentioned in its reporting. Explore a map, a ranked list or a pie chart. Play the observed months, switch between titles and descriptions, and download the underlying rows. The list compares each outlet with the rest of the sample. It ranks mention shares only.
+
+The first edition contains **40 English-language programme listings from four services** and 42 indexed places or regions. The directory includes 249 countries and territories. Only four bases have observations. This is a working sample, with no live collection or national estimates.
+
+For example, Ukraine appears in **5 of 40 listings (12.5%)** across **3 of 4 sampled outlets (75%)** when either field counts. This measures the difference between frequency and reach across the sample. Neither figure tells us what was said about Ukraine, how long the discussion lasted or whether anyone endorsed a position.
+
+The longer-term aim is to measure news across languages, then study radio, newspapers, magazines, social video, livestreams, film and scripted series with separate units and benchmarks. [Check the measurement design](SCREENING.md) and [geography sources](WORLD.md). All research results remain provisional.
+
 ## About the project
 
 A headline can be accurate while the pattern of attention across a month raises a different question. Which events reach the front page? Whose voice is heard? Who gets the time to explain their position? Who owns or pays for the outlet? Each is worth asking separately.

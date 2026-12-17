@@ -1,0 +1,30 @@
+[
+  {
+    "id": "al-jazeera-english",
+    "name": "Al Jazeera English",
+    "country": "QA",
+    "source": "https://www.aljazeera.com/features/2012/4/16/corporate-profile",
+    "note": "The channel’s 2012 corporate profile locates its headquarters in Doha, Qatar."
+  },
+  {
+    "id": "bbc-world-service",
+    "name": "BBC World Service",
+    "country": "GB",
+    "source": "https://committees.parliament.uk/oralevidence/6330/html",
+    "note": "The World Service Group director identified London’s New Broadcasting House as the base for UK operations in 2016 (Q120). The service also operates overseas."
+  },
+  {
+    "id": "cnn",
+    "name": "CNN",
+    "country": "US",
+    "source": "https://commercial.cnn.com/latest-news/press/ben-hunte-joins-cnn-as-international-anchor-correspondent/",
+    "note": "CNN identified Atlanta as its international headquarters in 2024. The network address is a proxy for the sampled programme."
+  },
+  {
+    "id": "france-24",
+    "name": "France 24",
+    "country": "FR",
+    "source": "https://www.francemediasmonde.com/en/",
+    "note": "France Médias Monde lists France 24 English at its Paris headquarters and the Spanish service in Bogotá."
+  }
+]

@@ -16,9 +16,9 @@
 <section class="mast"><div class="wrap">
 <p class="eyebrow"><span class="star" aria-hidden="true">✳</span> Media research · Working sample</p>
 <h1>Proportionate <em>Journalism</em></h1>
-<p>Who gets attention in the media, and compared with what?</p>
+<p>Who gets attention in the news, and compared with what?</p>
 <svg viewBox="0 0 220 140" aria-hidden="true"><g transform="rotate(-8 108 70)" stroke="#141a36" stroke-width="3.1" stroke-linejoin="round"><path fill="#141a36" d="M37 24h129v27h26v59q0 12-12 12H48q-11 0-11-12z"/><path fill="#b9eedb" d="M133 47h55v58q0 12-12 12h-43z"/><path fill="#fff" d="M31 19h129v86q0 12 16 12H45q-14 0-14-12z"/><path stroke-width="5" d="M44 34h103"/><path fill="#ffc85c" d="M45 46h42v32H45z"/><path stroke-linecap="round" d="M100 48h46M100 59h46M100 70h38M45 91h102M45 102h102M174 61v40"/><circle fill="#4966f7" cx="123" cy="68" r="32"/><circle fill="#fff" cx="123" cy="68" r="24"/><path fill="#ffb5d4" d="m108 68 10-10 10 12 9-11 5 4-14 17-11-12-5 5z"/><path fill="#4966f7" d="m144 93 8-8 38 32q5 6-1 12t-12 0z"/></g></svg>
-<div class="tabs" aria-label="Explorer sections"><a href="#compare">Compare coverage</a><a href="#review">Review a programme</a><a href="#api">Data &amp; API</a><a href="#method">Method</a></div>
+<div class="tabs" aria-label="Explorer sections"><a href="news.html">News atlas</a><a href="#compare">Compare coverage</a><a href="#review">Review a programme</a><a href="#api">Data &amp; API</a><a href="#method">Method</a></div>
 </div></section>
 <div class="wrap page">
 <noscript>Interactive filters need JavaScript. <a href="api/v1/episodes.json">Download the source records</a> or <a href="https://github.com/levyio/proportionate-journalism">read the project on GitHub</a>.</noscript>
@@ -87,7 +87,7 @@
 <section id="api" class="view" hidden>
 <h2>Public data &amp; API</h2><p class="lead">Read a versioned snapshot with a standard HTTP GET. No key or account is required. Each address is a static JSON resource. Use the records for your own filtering.</p>
 <div class="box">
-<div class="line duo"><label>Resource<select id="resource"><option value="subjects">Place</option><option value="outlets">Outlet</option><option value="programmes">Programme</option><option value="episodes">All episodes</option><option value="index">API index</option><option value="review_codes">Review codes</option></select></label>
+<div class="line duo"><label>Resource<select id="resource"><option value="subjects">Place</option><option value="outlets">Outlet</option><option value="programmes">Programme</option><option value="news">News by outlet base</option><option value="episodes">All episodes</option><option value="index">API index</option><option value="review_codes">Review codes</option></select></label>
 <label id="argLabel">Selection<select id="arg"></select></label></div>
 <code id="endpoint"></code>
 <div class="actions"><a class="primary" id="openAPI" href="api/v1/index.json" target="_blank" rel="noopener">Open JSON</a><button class="border" id="copyAPI">Copy URL</button><span id="apiState" role="status"></span></div>

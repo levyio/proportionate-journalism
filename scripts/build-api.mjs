@@ -1,10 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import {readFile,mkdir,writeFile} from 'node:fs/promises'
 import {unique,slug,mentions,summarise,grouped,listingCheck,reviewCodes} from '../site/media-core.mjs'
+import {checkRegistry, measure, byBase} from '../site/news-core.mjs'
 const source=new URL('../data/episodes.json',import.meta.url)
 const folder=new URL('../site/api/v1/',import.meta.url)
 const data=JSON.parse(await readFile(source,'utf8'))
 listingCheck(data)
+const outlets = JSON.parse(await readFile(new URL('news-outlets.json', source), 'utf8'))
+const world = JSON.parse(await readFile(new URL('../site/news-world.json', import.meta.url), 'utf8'))
+const directory = world.map(({code, name}) => ({code, name}))
+checkRegistry(data.rows, outlets, directory)
 const write=async(path,obj)=>{
   const f=new URL(path,folder)
   await mkdir(new URL('.',f),{recursive:true})
@@ -15,13 +20,36 @@ const meta={version,snapshot,unit}
 const subjects=Object.keys(dictionary).sort()
 const index={...meta,method:'https://github.com/levyio/proportionate-journalism/blob/main/METHODS.md',episodes:'episodes.json',review_codes:'review-codes.json',
   counts:'n counts sampled listings. title and summary count listings with a match in each field. both counts their union once. A zero is a measured absence of indexed terms in the sample only.',
-  subjects:{},outlets:{},programmes:{}}
+  news:'news.json',subjects:{},outlets:{},programmes:{}}
+const news = {
+  ...meta, status:'provisional', sample:data.sample, language:data.language,
+  limitations:data.limitations + ' This convenience sample of international services cannot represent a national media system or establish intent.',
+  definitions:{
+    country:'Documented service base or headquarters proxy. See each registry note and its source for context.',
+    listings:'Sampled listings with a subject match divided by all sampled listings.',
+    outlets:'Distinct sampled outlets with at least one match divided by distinct outlets with at least one listing.',
+    pct:'100 × hits / n, rounded to two decimals. A null percentage means no observations.',
+    fields:'title and summary count matches separately. both counts a listing once if either field matches.',
+    audit:'Join episodes.rows[].outlet to outlets[].name. Match the dictionary key in title_places or summary_places. Join months[].ids to episodes.rows[].id for observed calendar months only.',
+    by_base:'Includes registered bases only. A country missing from by_base has no registered outlets in this edition.'
+  },
+  episodes:index.episodes, outlets, directory, subjects:{},
+  months:unique(rows.map(r => r.date.slice(0,7))).sort().map(month => ({
+    month, ids:rows.filter(r => r.date.startsWith(month)).map(r => r.id)
+  }))
+}
 await write('episodes.json',data)
 await write('review-codes.json',{...meta,unit:'manual_review',categories:reviewCodes})
 for(const subject of subjects){
   const path='subjects/'+slug(subject)+'.json'
   if(Object.values(index.subjects).includes(path))throw Error('Subject slug collision')
   index.subjects[subject]=path
+  news.subjects[subject] = {}
+  for (const scope of ['title','summary','both']) {
+    news.subjects[subject][scope] = {
+      ...measure(rows, outlets, subject, scope), by_base:byBase(rows, outlets, subject, scope)
+    }
+  }
   await write(path,{...meta,subject,counts:summarise(rows,[subject]),outlets:grouped(rows,[subject]),programmes:grouped(rows,[subject],'programme'),
     ids:rows.filter(r=>mentions(r,[subject])).map(r=>r.id)})
 }
@@ -35,5 +63,6 @@ for(const field of ['outlet','programme']){
       subjects:subjects.map(subject=>({subject,...summarise(group,[subject])}))})
   }
 }
+await write(index.news,news)
 await write('index.json',index)
 console.log(rows.length+' source records, '+subjects.length+' subject endpoints and '+Object.keys(index.programmes).length+' programmes.')

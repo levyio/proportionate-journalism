@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News coverage atlas · Proportionate Journalism</title>
+<meta name="description" content="Explore news listings by outlet base. Compare place mentions, inspect sources and trace each result to a listing.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="news.css">
+<script type="module" src="news.mjs"></script>
+</head><body>
+<a class="skip" href="#filters">Skip to filters</a>
+<header><div class="wrap bar">
+<a class="brand" href="journalism.html"><img src="mark.svg" height="36" width="36" alt="">Proportionate Journalism</a>
+<nav><a class="wide" href="journalism.html#compare">Compare listings</a><a href="journalism.html#review">Review news</a><a class="wide" href="#methods">Method</a><a href="api/v1/news.json" class="border">API</a></nav>
+</div></header>
+<main class="wrap">
+<div class="introline">
+<div><p class="kicker">Open Effort &nbsp; / &nbsp; News pilot</p>
+<h1>News coverage <em>atlas</em></h1>
+<p class="subtitle">Which outlets mention a place, and how often?</p></div>
+<div class="utilities"><button id="copy" class="border" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4q-1 0-1-2V5q0-2 2-2h10q1 0 1 2v1"/></svg>Copy view</button><button class="primary" id="download" disabled>Export CSV</button></div>
+</div>
+<noscript>Choose the <a href="api/v1/news.json">JSON edition</a> or enable JavaScript to explore the sample.</noscript>
+<p id="loading" role="status">Reading the sample…</p>
+<div id="explorer" hidden>
+<div id="filters">
+<label>Place mentioned<select id="subject"></select></label>
+<label>Outlet base<select id="base"><option value="">All sampled bases</option></select></label>
+<label>Measure<select id="unit"><option value="listings">Share of listings</option><option value="outlets">Share of outlets</option></select></label>
+<label>Search in<select id="scope"><option value="both">Title or description</option><option value="title">Title only</option><option value="summary">Description only</option></select></label>
+</div>
+<section class="board" aria-label="Coverage results">
+<div class="visual">
+<div class="vizhead"><div class="switch" role="group" aria-label="View">
+<button data-view="map" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Map</button>
+<button data-view="list" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>List</button>
+<button data-view="pie" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3v11h11a9 9 0 1 1-11-11ZM14 2v8h8a9 9 0 0 0-8-8Z"/></svg>Pie chart</button>
+</div><span class="dates" id="dateRange"></span></div>
+<div id="map">
+<div id="globe">
+<svg id="world" viewBox="0 0 1000 500" aria-hidden="true"><g id="land" fill-rule="evenodd"></g><g id="pins"></g></svg>
+<div id="tagsLayer"></div>
+</div>
+<div class="key"><span><i class="hit"></i>With mentions</span><span><i class="miss"></i>Zero matches</span><span><i class="na"></i>No data</span></div>
+</div>
+<div id="list" hidden><h2>Outlets by listing share</h2><p class="small">Each gap compares an outlet’s share with all other sampled listings in this period, in percentage points.</p><div id="ranking"></div></div>
+<div id="pie" hidden><div class="wheel" id="wheel" role="img"></div><div><h2 id="pieTitle"></h2><div id="slices"></div></div></div>
+<div class="timeline">
+<button id="play" aria-label="Play months" title="Play months"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6Z"/></svg></button>
+<div id="months" role="group" aria-label="Publication period"></div>
+</div>
+</div>
+<aside>
+<div id="summary" aria-live="polite" aria-atomic="true"></div>
+<div class="railhead"><h2>By outlet base</h2><button id="reset" class="plain">All bases</button></div>
+<div id="bases"></div>
+<a href="#sources" id="check">Inspect listings</a>
+</aside>
+</section>
+<div class="note"><strong>Provisional</strong><span id="caution"></span></div>
+<section class="lower" id="sources"><div class="split"><h2>Source listings</h2><label><input id="matches" type="checkbox"> Matches only</label></div>
+<p class="small" id="sourceCount"></p>
+<div id="ledger"></div><button class="border" id="more" hidden>Show more listings</button></section>
+</div>
+<section class="lower" id="methods"><h2>How to read the atlas</h2>
+<p>We start with news. These five English-language programmes were sampled on different dates. A match means an indexed term occurred at least once in the chosen field. A sampled outlet counts once if any of its listings match. Different places can appear together.</p>
+<p>The map groups outlets by their documented base, which can differ from their audience, the place mentioned or the programme’s production location. The map stays global while you select a base. The pie and listing details follow your selection.</p>
+<details><summary>Check the outlet locations</summary><div id="registry"></div></details>
+<details><summary>What would count as evidence of bias?</summary>
+<p>First compare the same events, dates, languages and formats. Measure speaking time, the range of sources and how journalists respond to specific claims. Check alternative explanations with independent reviewers. A higher mention share alone cannot establish endorsement, prejudice or national opinion.</p>
+<p><a href="https://github.com/levyio/proportionate-journalism/blob/main/SCREENING.md">Research plan and examples</a> · <a href="journalism.html#method">Try different benchmarks</a></p></details>
+<details><summary>Use the public data</summary>
+<p>Read the <a href="api/v1/news.json">country and outlet API</a> or <a href="api/v1/episodes.json">listing records</a>. These are snapshots. They update with each published edition. Your private reviews stay separate.</p>
+<p><a href="https://github.com/levyio/proportionate-journalism/blob/main/API.md">API documentation</a> · <a href="https://github.com/levyio/proportionate-journalism/issues/new?template=coverage.md">Report a correction</a></p></details>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="journalism.html">Proportionate Journalism</a><a href="https://github.com/levyio/proportionate-journalism">GitHub</a><a href="news-map-license.txt">Natural Earth map credits</a><a href="journalism.html#api">Data &amp; API</a></div></footer>
+</body></html>

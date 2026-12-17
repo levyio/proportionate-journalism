@@ -59,3 +59,28 @@ Open [journalism.html](http://127.0.0.1:8000/journalism.html). For corrections e
 ## Community reports
 
 The [Open Effort pilot](https://github.com/levyio/open-effort/blob/main/PILOT.md) serves provisional checks separately from the static v1 catalogue. Read [one suggested task](https://open-effort.wavy-pig-4131.chatgpt.site/api/v2/next?topic=Israel&minutes=3) before consulting [per-listing results](https://open-effort.wavy-pig-4131.chatgpt.site/api/v2/results?topic=Israel). Use the exact subject names from the dictionary. Join records using edition, subject and listing ID. A single answer stays hidden. Missing answers are unknown. Do not mix report counts with listing counts or overwrite the original data. The [public protocol](https://open-effort.wavy-pig-4131.chatgpt.site/open-effort.json) describes the response codes and private AI drafts.
+
+## News by outlet base
+
+[News JSON](https://open-effort.wavy-pig-4131.chatgpt.site/api/v1/news.json) · [Atlas](https://open-effort.wavy-pig-4131.chatgpt.site/news.html) · [Registry sources](data/news-outlets.json) · [Measurement guide](SCREENING.md)
+
+Resolve `index.news` against the API index, or use the checked-in [news.json](site/api/v1/news.json). The stable path is `api/v1/news.json`. Read it with HTTP GET, no key. To reproduce a historical analysis, pin the same Git commit for all resources.
+
+```python
+import json
+from urllib.request import urlopen
+
+base = "https://open-effort.wavy-pig-4131.chatgpt.site/api/v1/"
+with urlopen(base + "news.json", timeout=15) as response:
+    news = json.load(response)
+sample = news["subjects"]["Ukraine"]["both"]
+print(news["snapshot"], sample["listings"], sample["outlets"])
+by_base = {row["country"]: row for row in sample["by_base"]}
+print(by_base.get("QA"))
+```
+
+- `directory` gives 249 two-letter country or territory codes and names. `outlets` gives the base, evidence and caveats for each service. The directory describes geography. National inventories remain incomplete.
+- Each subject has `title`, `summary` and `both` results. Each result includes `listings` and `outlets` totals plus `by_base`. Each metric has `hits`, `n` and `pct` on a 0–100 scale. A missing base has no registered service. A null percentage has no observations. A measured zero requires a positive denominator.
+- A listing matching in either or both fields counts once in `both`. Each outlet with any matching listing counts once among outlets with eligible listings. The pie splits matched and unmatched for one subject. Overlapping subjects cannot be added.
+- Join `months[].ids` to `episodes.json` rows by `id`, then `outlet` to registry `name`. Months reflect observed dates only. For custom filters use [news-core.mjs](site/news-core.mjs). The CSV contains all eligible rows including non-matches.
+- Review forms run locally. No viewing history or private review records enter this API. A reviewed edition changes only when the catalogue is rebuilt and published.
