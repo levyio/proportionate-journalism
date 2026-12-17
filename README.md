@@ -16,6 +16,16 @@ After download, open **START.html** for the three choices. Nothing is scheduled 
 
 A headline can be accurate while the pattern of attention across a month raises a different question. Which events reach the front page? Whose voice is heard? Who gets the time to explain their position? Who owns or pays for the outlet? Each is worth asking separately.
 
+## Explore the first 40 listings
+
+[Compare place mentions](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html#compare) · [Review a programme](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html#review) · [Public JSON API](API.md) · [Methods and limitations](METHODS.md) · [Live progress](https://open-effort.wavy-pig-4131.chatgpt.site/progress.html?project=journalism)
+
+Try [Al Jazeera English and Israel](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html?outlet=Al+Jazeera+English&place=Israel#compare). Switch from titles to titles or descriptions, then open a source to see which words changed the count. The pilot also includes listings from BBC World Service, France 24 and CNN. These 40 linked listings span different dates. They cannot establish airtime, national interest or editorial intent. The initial AI-assisted indexing awaits independent review.
+
+To go further, [check the first sample](https://github.com/levyio/proportionate-journalism/issues/4) or [time one public video](https://github.com/levyio/proportionate-journalism/issues/5). Your private review can distinguish home affairs, good or bad events, a speaker’s tone, expressions of culture and reasoned perspectives. Export before closing your tab. The public dataset changes through reviewed contributions.
+
+[Source rows](data/episodes.json) · [Report a correction](https://github.com/levyio/proportionate-journalism/issues/new?template=coverage.md) · [Build and test the site](API.md#rebuild-or-mirror)
+
 ## Choose a branch or start another
 
 - **Attention.** Compare story counts, placement, minutes, words or follow-up by subject, country and time period. Count an omission only if the set of events under consideration was defined in advance.

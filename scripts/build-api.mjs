@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: GPL-3.0-only
+import {readFile,mkdir,writeFile} from 'node:fs/promises'
+import {unique,slug,mentions,summarise,grouped,listingCheck,reviewCodes} from '../site/media-core.mjs'
+const source=new URL('../data/episodes.json',import.meta.url)
+const folder=new URL('../site/api/v1/',import.meta.url)
+const data=JSON.parse(await readFile(source,'utf8'))
+listingCheck(data)
+const write=async(path,obj)=>{
+  const f=new URL(path,folder)
+  await mkdir(new URL('.',f),{recursive:true})
+  await writeFile(f,JSON.stringify(obj)+'\n')
+}
+const {version,snapshot,unit,rows,dictionary}=data
+const meta={version,snapshot,unit}
+const subjects=Object.keys(dictionary).sort()
+const index={...meta,method:'https://github.com/levyio/proportionate-journalism/blob/main/METHODS.md',episodes:'episodes.json',review_codes:'review-codes.json',
+  counts:'n counts sampled listings. title and summary count listings with a match in each field. both counts their union once. A zero is a measured absence of indexed terms in the sample only.',
+  subjects:{},outlets:{},programmes:{}}
+await write('episodes.json',data)
+await write('review-codes.json',{...meta,unit:'manual_review',categories:reviewCodes})
+for(const subject of subjects){
+  const path='subjects/'+slug(subject)+'.json'
+  if(Object.values(index.subjects).includes(path))throw Error('Subject slug collision')
+  index.subjects[subject]=path
+  await write(path,{...meta,subject,counts:summarise(rows,[subject]),outlets:grouped(rows,[subject]),programmes:grouped(rows,[subject],'programme'),
+    ids:rows.filter(r=>mentions(r,[subject])).map(r=>r.id)})
+}
+for(const field of ['outlet','programme']){
+  for(const value of unique(rows.map(r=>r[field]))){
+    const group=rows.filter(r=>r[field]===value),key=field+'s',path=key+'/'+slug(value)+'.json'
+    if(Object.values(index[key]).includes(path))throw Error('Duplicate key')
+    index[key][value]=path
+    const dates=group.map(r=>r.date).sort()
+    await write(path,{...meta,[field]:value,first:dates[0],last:dates.at(-1),n:group.length,ids:group.map(r=>r.id),
+      subjects:subjects.map(subject=>({subject,...summarise(group,[subject])}))})
+  }
+}
+await write('index.json',index)
+console.log(rows.length+' source records, '+subjects.length+' subject endpoints and '+Object.keys(index.programmes).length+' programmes.')

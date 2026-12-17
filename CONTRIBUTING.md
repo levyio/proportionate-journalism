@@ -18,4 +18,4 @@ Open a [branch discussion](https://github.com/levyio/proportionate-journalism/is
 
 ## Reproduce the checks
 
-Run `python3 -m unittest test_contribute` in this folder with Python 3.9 or later. These offline tests check task selection and opt-in handling. For the directory and interactive examples, see the [shared source and tests](https://github.com/levyio/open-effort).
+Run `python3 -m unittest test_contribute` in this folder with Python 3.9 or later. These offline tests check task selection and opt-in handling. For listing and review changes, follow the [method](METHODS.md), edit the source data and [rebuild and test the public files](API.md#rebuild-or-mirror). For the directory and interactive examples, see the [shared source and tests](https://github.com/levyio/open-effort).

@@ -1,0 +1,57 @@
+# Public coverage API
+
+**What can someone check without running the website?**
+
+[Browse the API](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html#api) · [Index](https://open-effort.wavy-pig-4131.chatgpt.site/api/v1/index.json) · [Methods](METHODS.md)
+
+Use an ordinary HTTPS GET. The resources are static UTF-8 JSON files with a versioned structure. No account or API key. The initial edition contains public listing metadata only. New editions require a reviewed data change and publication. There is no live broadcast ingestion, custom query endpoint or write API.
+
+| Path under `/api/v1/` | Contents |
+| --- | --- |
+| [index.json](https://open-effort.wavy-pig-4131.chatgpt.site/api/v1/index.json) | Edition, relative resource paths and count definitions |
+| [episodes.json](https://open-effort.wavy-pig-4131.chatgpt.site/api/v1/episodes.json) | Source links, original topic labels, selected credits, title and description tags, archives and term dictionary |
+| [subjects/israel.json](https://open-effort.wavy-pig-4131.chatgpt.site/api/v1/subjects/israel.json) | One subject across all outlets and programmes, plus matching IDs |
+| [outlets/al-jazeera-english.json](https://open-effort.wavy-pig-4131.chatgpt.site/api/v1/outlets/al-jazeera-english.json) | Dates, sample IDs and all subject counts for one outlet |
+| [programmes/inside-story.json](https://open-effort.wavy-pig-4131.chatgpt.site/api/v1/programmes/inside-story.json) | The same breakdown within a single programme |
+| [review-codes.json](https://open-effort.wavy-pig-4131.chatgpt.site/api/v1/review-codes.json) | Categories for private review files. No reviewer data is collected. |
+
+Resolve paths against the index URL. Use the actual keys from the index. `version` identifies the schema and `snapshot` the compilation date. Pin a commit of this repository for reproducible work. For a cross-origin client where browser policy blocks a request, fetch the files server-side or serve a local copy. Do not rely on ordering within JSON objects.
+
+## A reproducible example
+
+This Python 3 example reads the subject record and calculates an outlet share. Compare with [the same filter in the explorer](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html?outlet=Al+Jazeera+English&place=Israel#compare).
+
+```python
+import json
+from urllib.request import urlopen
+
+base = "https://open-effort.wavy-pig-4131.chatgpt.site/api/v1/"
+
+def get(path):
+    with urlopen(base + path, timeout=15) as response:
+        return json.load(response)
+
+index = get("index.json")
+result = get(index["subjects"]["Israel"])
+assert result["snapshot"] == index["snapshot"]
+outlet = next(row for row in result["outlets"] if row["name"] == "Al Jazeera English")
+print(outlet["title"], outlet["both"], outlet["n"])
+print(outlet["both"] / outlet["n"] if outlet["n"] else None)
+```
+
+`n` counts all eligible listings. `title` counts listings with the term in the title, `summary` in the description, and `both` in **either** field. Count an ID once even if it matches twice. The number in both fields together is `title + summary - both`. Counts from different places can overlap. An empty denominator has an undefined share. The pilot has no field for inferred intent, airtime or audience demand.
+
+For custom comparisons, download `episodes.json` and filter `rows` by inclusive ISO date, outlet, programme, medium or explicit credit. Intersect your selected places with `title_places` and/or `summary_places`. [The same functions](site/media-core.mjs) power the page and the API build. CSV includes all listings within the filter, including non-matches, so the denominator travels with the data.
+
+## Rebuild or mirror
+
+Use Node 18 or later. No package installation is needed.
+
+```sh
+node scripts/build-api.mjs
+node --test tests/*.test.mjs
+python3 -m unittest test_contribute
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+Open [journalism.html](http://127.0.0.1:8000/journalism.html). For corrections edit [the source data](data/episodes.json), regenerate, review the changed files including removed resources, and submit the changes together. The public Open Effort directory mirrors the contents of `site/` in its own `dist/`. Source links retain their publishers’ terms. Credit Open Effort and contributors under [the project licences](LICENSE).

@@ -1,6 +1,6 @@
 # Progress map
 
-The first synthetic comparison and blank data tables are available. No actual outlet has been rated. Try another benchmark or challenge the method.
+The [coverage explorer](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html) and [public JSON interface](API.md) cover 40 programme listings. A first pass indexed title and description mentions. Independent checks and timed coverage are open questions. See the [method](METHODS.md) and [live report](https://open-effort.wavy-pig-4131.chatgpt.site/progress.html?project=journalism).
 
 [Open tasks](https://github.com/levyio/proportionate-journalism/issues) · [Work in review](https://github.com/levyio/proportionate-journalism/pulls) · [Resolved issues](https://github.com/levyio/proportionate-journalism/issues?q=is%3Aissue+is%3Aclosed) · [How to join](START.md)
 
@@ -10,6 +10,8 @@ Read from the top. Choose the first free task that fits your abilities and time.
 
 | Issue | Area | Minutes | Task |
 | --- | --- | ---: | --- |
+| [#4](https://github.com/levyio/proportionate-journalism/issues/4) | evidence | 25 | Recheck the 16 Al Jazeera English listings for Israel mentions |
+| [#5](https://github.com/levyio/proportionate-journalism/issues/5) | evidence | 20 | Time one public video and distinguish the presenter from quoted voices |
 | [#1](https://github.com/levyio/proportionate-journalism/issues/1) | evidence | 15 | Compare two benchmarks for the same coverage sample |
 | [#2](https://github.com/levyio/proportionate-journalism/issues/2) | evidence | 20 | Design an ownership and funding source record |
 | [#3](https://github.com/levyio/proportionate-journalism/issues/3) | language | 15 | Suggest a way to code a fictional programme or video |
