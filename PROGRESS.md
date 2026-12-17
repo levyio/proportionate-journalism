@@ -6,6 +6,16 @@ The [coverage explorer](https://open-effort.wavy-pig-4131.chatgpt.site/journalis
 
 [Contribute one listing check](https://open-effort.wavy-pig-4131.chatgpt.site/join.html) · [See provisional checks](https://open-effort.wavy-pig-4131.chatgpt.site/join.html?mode=results). Individual browser checks do not reserve or resolve the full sample review.
 
+## Current milestone
+
+[One independently audited day](VISION.md#next-milestone). Pick a role in the [step-by-step guide](VOLUNTEER.md#four-roles-one-evidence-trail). Follow the original submission through its review, any correction and the audit. Check [recorded decisions](site/api/v1/daily.json) before starting.
+
+## Follow a country or selected outlets
+
+[Set up a daily check](VOLUNTEER.md) · [Download the offline chooser](https://github.com/levyio/proportionate-journalism/raw/refs/heads/main/DAILY-CHECK.html) · [Reviewed data](site/api/v1/daily.json)
+
+Choose a reminder or one private draft per day. Each run checks one service. A reviewer verifies submitted reports before they enter the trends.
+
 ## Five minutes to add one news outlet
 
 [Starter issue #6](https://github.com/levyio/proportionate-journalism/issues/6) · [Check the tracker](OUTLETS.md) · [Submit an outlet](https://github.com/levyio/proportionate-journalism/issues/new?template=outlet.md) · [Explore daily patterns](DAILY.md)

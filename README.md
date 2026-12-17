@@ -2,6 +2,10 @@
 
 **Who gets attention in the media, and compared with what?**
 
+Start with one outlet and one day. Check the sources, measure what was covered, then ask whether the pattern holds over time. Our first challenge is to independently review and audit one complete service-day.
+
+[Vision and milestones](VISION.md) · [Choose a task](PROGRESS.md) · [Update, verify, review or audit](VOLUNTEER.md) · [Reusable project template](PROJECT-TEMPLATE.md)
+
 **Starting thesis.** Publishing how attention is measured and how the baseline was chosen can reveal patterns that individual stories miss.
 
 **[Start with AGENTS.md](AGENTS.md)** · [Project chat](https://open-effort.wavy-pig-4131.chatgpt.site/chat.html?room=journalism) · [Portable guide](https://open-effort.wavy-pig-4131.chatgpt.site/portable.html?project=journalism)
@@ -19,6 +23,12 @@ After download, open **START.html** for the three choices. Nothing is scheduled 
 [Check one listing without GitHub](https://open-effort.wavy-pig-4131.chatgpt.site/join.html) · [See the provisional results](https://open-effort.wavy-pig-4131.chatgpt.site/join.html?mode=results) · [How checks work](https://github.com/levyio/open-effort/blob/main/PILOT.md)
 
 In about three minutes, compare one title and description with the linked source. You can mark either field uncertain. The shared results help identify possible corrections for human review. A separate, optional one-tap question lets you help shape the website.
+
+## Follow a country or selected outlets
+
+[Set up a daily check](VOLUNTEER.md) · [Download the offline chooser](https://github.com/levyio/proportionate-journalism/raw/refs/heads/main/DAILY-CHECK.html) · [Reviewed data](site/api/v1/daily.json)
+
+Choose a reminder or one private draft per day. Each run checks one service. A reviewer verifies submitted reports before they enter the trends.
 
 ## Five minutes to add one news outlet
 

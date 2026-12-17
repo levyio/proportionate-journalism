@@ -92,3 +92,11 @@ The GitHub edition adds two snapshot resources to the index. [inventory.json](si
 Use the raw GitHub files from a common revision. For example, [download the current patterns](https://raw.githubusercontent.com/levyio/proportionate-journalism/main/site/api/v1/patterns.json). Hosted mirrors may lag this repository.
 
 Filter `periods` by `outlet` (service ID or null for all) and `period` (YYYY-MM-DD, YYYY-MM or YYYY). Each row reports observed days, number of services, sample size and topic counts with listing IDs. Join IDs to `episodes.json`. A null topic is unresolved. A missing period has no observations. Never add pooled rows to their constituents.
+
+## Reviewed volunteer series
+
+[Daily JSON](site/api/v1/daily.json) · [Contribution and review steps](VOLUNTEER.md)
+
+Use `index.daily`. Inspect `days` for evidence, scope, observed and expected totals, source time zones and review URLs. Join `periods[].topics[].ids` to this file’s `rows`. IDs identify rows within a revision. Null outlet means the pooled sample. `by_country` groups by service base. Empty results mean no accepted reports. Do not combine these observations with the pilot or treat changes in the contributor pool as editorial trends.
+
+Each entry in `decisions` records a submission, revision, review, optional audit and inclusion status. Only accepted reports with no audit or a confirmed audit contribute to totals. [Review steps](VOLUNTEER.md#four-roles-one-evidence-trail).

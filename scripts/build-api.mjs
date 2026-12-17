@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {readFile,mkdir,writeFile} from 'node:fs/promises'
+import {daily} from './daily.mjs'
+import {readFile,mkdir,writeFile,readdir} from 'node:fs/promises'
 import {unique,slug,mentions,summarise,grouped,listingCheck,reviewCodes} from '../site/media-core.mjs'
 import {checkRegistry, measure, byBase} from '../site/news-core.mjs'
 const source=new URL('../data/episodes.json',import.meta.url)
@@ -20,7 +21,7 @@ const meta={version,snapshot,unit}
 const subjects=Object.keys(dictionary).sort()
 const index={...meta,method:'https://github.com/levyio/proportionate-journalism/blob/main/METHODS.md',episodes:'episodes.json',review_codes:'review-codes.json',
   counts:'n counts sampled listings. title and summary count listings with a match in each field. both counts their union once. A zero is a measured absence of indexed terms in the sample only.',
-  news:'news.json',inventory:'inventory.json',patterns:'patterns.json',subjects:{},outlets:{},programmes:{}}
+  daily:'daily.json',news:'news.json',inventory:'inventory.json',patterns:'patterns.json',subjects:{},outlets:{},programmes:{}}
 const news = {
   ...meta, status:'provisional', sample:data.sample, language:data.language,
   limitations:data.limitations + ' This convenience sample of international services cannot represent a national media system or establish intent.',
@@ -69,7 +70,11 @@ console.log(rows.length+' source records, '+subjects.length+' subject endpoints 
 
 import {inventory, rollup, tracker} from './inventory.mjs'
 const loadData = async file => JSON.parse(await readFile(new URL(file,source),'utf8'))
-const log = inventory(await loadData('outlet-log.json'), outlets, directory, rows)
+const files=(await readdir(new URL('daily/',source))).filter(f=>f.endsWith('.json')).sort()
+const reports=await Promise.all(files.map(async file=>({file,report:await loadData('daily/'+file)})))
+const reviewed=daily(await loadData('outlet-log.json'),reports)
+const log = inventory(reviewed.outlets, outlets, directory, rows)
+await write(index.daily,reviewed.result)
 const labels = await loadData('listing-topics.json')
 const periods = rollup(rows, labels, outlets)
 await write('inventory.json',{version,unit:'service',coverage:'Observed divided by expected in a documented day. Null means unknown.',outlets:log})
@@ -89,3 +94,8 @@ for (const [label,len] of [['Day',10],['Month',7],['Year',4]]) {
   report.push('')
 }
 await writeFile(new URL('../DAILY.md',source),report.join('\n'))
+
+const choices=log.map(({country,id,name,language})=>({country,id,name,language}))
+const template=await readFile(new URL('daily-template.html',import.meta.url),'utf8')
+const config=JSON.stringify({directory,choices}).replaceAll('<','\\u003c')
+await writeFile(new URL('../DAILY-CHECK.html',source),template.replace('/*CONFIG*/null',()=>config))

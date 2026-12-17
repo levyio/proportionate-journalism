@@ -20,6 +20,12 @@ Show me the draft and the issue link. Ask before any public action.
 Do not schedule anything, spend money or merge.
 ```
 
+## Follow a country or selected outlets
+
+[Set up a daily check](VOLUNTEER.md) · [Download the offline chooser](https://github.com/levyio/proportionate-journalism/raw/refs/heads/main/DAILY-CHECK.html) · [Reviewed data](site/api/v1/daily.json)
+
+Choose a reminder or one private draft per day. Each run checks one service. A reviewer verifies submitted reports before they enter the trends.
+
 ## Scheduled contributions
 
 Copy this request to a scheduling assistant. Adjust the time budget or ask for checks only. Confirm the schedule in that service. A copied prompt alone cannot run in the background.
