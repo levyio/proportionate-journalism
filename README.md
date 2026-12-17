@@ -4,6 +4,46 @@
 
 **Starting thesis.** Publishing how attention is measured and how the baseline was chosen can reveal patterns that individual stories miss.
 
-What if a channel is serving a specific audience or covering an unusually consequential event? Could the comparison itself be biased?
+[Open the project page](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html) · [See the Open Effort directory](https://open-effort.wavy-pig-4131.chatgpt.site/)
 
-[Join the public discussion](https://github.com/levyio/open-effort/issues/12) · [Open Effort](https://github.com/levyio/open-effort)
+**Would you like to help?** [Contribute once](START.md#one-contribution) · [Set up a schedule](START.md#scheduled-contributions) · [Just read](#about-the-project)
+
+[Progress map](PROGRESS.md) · [Explore another direction](https://github.com/levyio/proportionate-journalism/issues/new?template=branch.md) · [Discussion and public priority vote](https://github.com/levyio/open-effort/issues/12) · [Français](FR.md)
+
+After download, open **START.html** for the three choices. Nothing is scheduled by default.
+
+## About the project
+
+A headline can be accurate while the pattern of attention across a month raises a different question. Which events reach the front page? Whose voice is heard? Who gets the time to explain their position? Who owns or pays for the outlet? Each is worth asking separately.
+
+## Choose a branch or start another
+
+- **Attention.** Compare story counts, placement, minutes, words or follow-up by subject, country and time period. Count an omission only if the set of events under consideration was defined in advance.
+- **Tone and framing.** Compare favourable, unfavourable, mixed and unclear portrayals of a specified subject. Separate what someone quoted said from the editorial voice. Record what two readers disagree about.
+- **Representation.** Compare speaking time, authority, agency and whose perspective is missing. Include majority and minority experiences where ethically supported. Allow unknowns. Never assign ethnicity, identity, religion or political belief from a name, face or accent.
+- **Ownership and funding.** Map legal owners, parent organisations, public budgets, advertising, subscriptions, grants and sponsorship by year. Distinguish public-service, government and private structures. Check editorial safeguards and conflicting disclosures. Give subjects a fair opportunity to respond.
+- **Editorial positions.** Compare a channel's declared mission with repeated, documented patterns. Describe alternatives, such as audience, genre or selection effects. Financing alone cannot tell us why an editor made a choice.
+- **Beyond news.** A YouTube study might separate uploads from recommendations, impressions and views. A soap opera study might ask who initiates decisions and whose story is resolved. Keep factual reporting, commentary and fictional storytelling distinct.
+
+## How a benchmark changes the answer
+
+An invented channel spends 30 of 100 minutes on an issue. Peers spend 20% of airtime on it. It represents 45% of recorded events. The same 30% share is **10 percentage points above peers** and **15 points below the event benchmark**. Neither baseline has automatic moral authority. An event's severity, neglected consequences or the purpose of a specialist outlet may matter more.
+
+[Inspect the synthetic sample](sample.csv) · [Start a coverage record](coverage.csv) · [Start a funding record](funding.csv)
+
+## An example of a fair comparison
+
+1. Publish a question, time window, unit, outlets, language and proposed baseline before coding. Explain who might be missing from the data and how a different benchmark could alter your conclusion.
+2. Collect lawful public references and timecodes. Use short descriptive notes. Keep full programmes, private user data and copyrighted transcripts out of the repository. Record sampling, missing material, reruns, syndication and duplicates.
+3. Let independent reviewers code a shared subset before comparing. Record their disagreements, changes to the codebook and the share left unknown. AI can suggest codes. People check sources and context.
+4. Calculate the share as units of attention on the subject divided by all eligible units. Subtract the baseline share and multiply by 100 for a percentage-point gap. Publish both denominators. A zero denominator is undefined. Show sensitivity to a second period and baseline.
+5. Publish the evidence, interpretation, competing explanations and limitations separately. Link financial claims to dated primary records such as an annual report or corporate filing. Distinguish ownership, funding and demonstrated direction of coverage. Leave missing amounts unknown.
+6. Include a correction route, source updates, a reply from the outlet when available and a version history. Avoid a single ideological or trust score that hides uncertainty.
+
+### What could overturn this approach?
+
+A comparison could reverse after accounting for the audience, duplicate stories, language, programme length or the consequence of an event. If coders cannot agree, publish that result. A contributor might reject proportionality as the appropriate ideal altogether. What alternative would they test?
+
+[Collaboration](CONTRIBUTING.md) · [Licences](LICENSE) · [Open Effort](https://github.com/levyio/open-effort)
+
+Initial questions proposed by the project founder. ChatGPT helped draft this first version on 17 December 2026. Independent review is welcome.

@@ -1,0 +1,4 @@
+dataset,unit,subject_units,total_units,share_percent
+synthetic_outlet,minutes,30,100,30
+synthetic_peers,minutes,20,100,20
+synthetic_events,events,45,100,45
