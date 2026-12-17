@@ -23,6 +23,12 @@ For example, the [6 November](https://www.aljazeera.com/video/the-listening-post
 
 This first AI-assisted coding pass awaits independent verification. Recode without seeing the initial tags, compare per ID and field, publish differences and explain how unavailable sources or changing descriptions were handled. Preserve competing readings. Correct the data through a linked change with a dated explanation.
 
+## Volunteer checks
+
+[Check one listing and place](https://open-effort.wavy-pig-4131.chatgpt.site/join.html) before reading the other answers. Read the linked original, then report each field separately. Record missing, inaccessible or ambiguous material as unsure. Disclose AI assistance. If you have already seen the original coding or the community answers, choose a different unit.
+
+The [community service](https://github.com/levyio/open-effort/blob/main/PILOT.md) counts distinct browser keys, with up to three reports per unit. Two codes from one report cover the title and description. Incomplete pairs stay visible as uncertainty. Disagreement between complete pairs remains visible even with a two-to-one split. A match can flag the published index for checking. It cannot change the index. The service cannot guarantee independent readers, so these checks alone cannot establish inter-rater reliability. A human reviewer must verify changes against the original, record changed sources and keep a dated correction history.
+
 ## Questions that need a different sample
 
 - **Time and prominence.** Select the window, editions, time zone and unit before coding. Log eligible, missing, syndicated, repeated and excluded material. Match time periods and compare across programme types separately. Record start and end times. Count overlapping intervals once per target. Publish target seconds divided by total reviewed seconds. A missing time is unknown. A timed absence can be zero.

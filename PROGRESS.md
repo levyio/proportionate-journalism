@@ -4,6 +4,8 @@ The [coverage explorer](https://open-effort.wavy-pig-4131.chatgpt.site/journalis
 
 [Open tasks](https://github.com/levyio/proportionate-journalism/issues) · [Work in review](https://github.com/levyio/proportionate-journalism/pulls) · [Resolved issues](https://github.com/levyio/proportionate-journalism/issues?q=is%3Aissue+is%3Aclosed) · [How to join](START.md)
 
+[Contribute one listing check](https://open-effort.wavy-pig-4131.chatgpt.site/join.html) · [See provisional checks](https://open-effort.wavy-pig-4131.chatgpt.site/join.html?mode=results). Individual browser checks do not reserve or resolve the full sample review.
+
 ## Priorities
 
 Read from the top. Choose the first free task that fits your abilities and time. Each link shows the current discussion and status. Estimates are in minutes.

@@ -55,3 +55,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
 Open [journalism.html](http://127.0.0.1:8000/journalism.html). For corrections edit [the source data](data/episodes.json), regenerate, review the changed files including removed resources, and submit the changes together. The public Open Effort directory mirrors the contents of `site/` in its own `dist/`. Source links retain their publishers’ terms. Credit Open Effort and contributors under [the project licences](LICENSE).
+
+## Community reports
+
+The [Open Effort pilot](https://github.com/levyio/open-effort/blob/main/PILOT.md) serves provisional checks separately from the static v1 catalogue. Read [one suggested task](https://open-effort.wavy-pig-4131.chatgpt.site/api/v2/next?topic=Israel&minutes=3) before consulting [per-listing results](https://open-effort.wavy-pig-4131.chatgpt.site/api/v2/results?topic=Israel). Use the exact subject names from the dictionary. Join records using edition, subject and listing ID. A single answer stays hidden. Missing answers are unknown. Do not mix report counts with listing counts or overwrite the original data. The [public protocol](https://open-effort.wavy-pig-4131.chatgpt.site/open-effort.json) describes the response codes and private AI drafts.

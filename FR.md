@@ -11,3 +11,5 @@ Le premier échantillon compte les mentions dans les titres et les descriptions 
 [Suivi](PROGRESS.md) · [Participer une fois](START.md#one-contribution) · [Programmer](START.md#scheduled-contributions) · [Lire](README.md)
 
 Après téléchargement, ouvrez START.html et choisissez Français.
+
+[Vérifier une seule fiche sans compte GitHub](https://open-effort.wavy-pig-4131.chatgpt.site/join.html?lang=fr) · [Voir les résultats provisoires](https://open-effort.wavy-pig-4131.chatgpt.site/join.html?mode=results&lang=fr). Indiquez « Incertain » si un champ est inaccessible. La correction de l’index nécessite un examen humain.

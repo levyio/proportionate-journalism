@@ -12,6 +12,10 @@
 
 After download, open **START.html** for the three choices. Nothing is scheduled by default.
 
+[Check one listing without GitHub](https://open-effort.wavy-pig-4131.chatgpt.site/join.html) · [See the provisional results](https://open-effort.wavy-pig-4131.chatgpt.site/join.html?mode=results) · [How checks work](https://github.com/levyio/open-effort/blob/main/PILOT.md)
+
+In about three minutes, compare one title and description with the linked source. You can mark either field uncertain. The shared results help identify possible corrections for human review. A separate, optional one-tap question lets you help shape the website.
+
 ## About the project
 
 A headline can be accurate while the pattern of attention across a month raises a different question. Which events reach the front page? Whose voice is heard? Who gets the time to explain their position? Who owns or pays for the outlet? Each is worth asking separately.
