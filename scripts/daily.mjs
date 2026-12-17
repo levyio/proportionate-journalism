@@ -73,3 +73,33 @@ export function daily(log, reports) {
       evidence:r.evidence,review:r.review,reviewed:r.reviewed,observed:r.items.length,expected:r.expected})),
     rows,periods,by_country}}
 }
+
+// Use validated decisions only. Live issues can change between builds.
+export function reviewQueue({decisions}) {
+  const lines=[
+    '# Daily review queue','',
+    '## Review a new submission','',
+    'Open the [live daily issues](https://github.com/levyio/proportionate-journalism/issues?q=is%3Aissue+is%3Aopen+%22%5BDaily%5D%22+in%3Atitle+sort%3Acreated-asc). Choose the oldest available day. Check comments, claims and [open pull requests](https://github.com/levyio/proportionate-journalism/pulls) for work already underway.','',
+    '## Check a recorded decision','',
+    'Use the [review guide](VOLUNTEER.md#four-roles-one-evidence-trail). Choose work by other people. Recount from the original source before reading the rationale. Match the revision in the linked record and leave corrections on the same thread.','',
+    'This snapshot comes from [recorded decisions](site/api/v1/daily.json). A maintainer rebuilds it with `node scripts/build-api.mjs`. An accepted day can count while its audit is pending.',''
+  ]
+  const pending=decisions.filter(d=>d.audit?.decision!=='confirmed'||d.decision!=='accepted')
+    .sort((a,b)=>a.reviewed.localeCompare(b.reviewed)||a.file.localeCompare(b.file))
+  if(!pending.length) lines.push('No recorded decisions need follow-up. Check the live issues for new submissions.')
+  else lines.push('Service and date | First review | Audit | In trends | Next step','---|---|---|---|---')
+  for(const d of pending){
+    const steps=[]
+    if(!d.audit) steps.push('Audit the review')
+    if(d.audit && d.audit.decision!=='confirmed') steps.push('Seek another independent review')
+    else if(d.decision==='changes') steps.push('Return to the author for correction')
+    else if(d.decision!=='accepted') steps.push('Seek another independent review')
+    lines.push([
+      '['+d.file.slice(0,-5)+'](data/daily/'+d.file+')',
+      '['+d.decision+']('+d.review+')',
+      d.audit?'['+d.audit.decision+']('+d.audit.link+')':'Pending',
+      d.included?'Yes':'No',steps.join(' · ')+' · [Thread]('+d.submission+')'
+    ].join(' | '))
+  }
+  return lines.join('\n')+'\n'
+}

@@ -26,7 +26,7 @@ In about three minutes, compare one title and description with the linked source
 
 ## Follow a country or selected outlets
 
-[Set up a daily check](VOLUNTEER.md) · [Download the offline chooser](https://github.com/levyio/proportionate-journalism/raw/refs/heads/main/DAILY-CHECK.html) · [Reviewed data](site/api/v1/daily.json)
+[Set up a daily check](VOLUNTEER.md) · [Download the offline chooser](https://github.com/levyio/proportionate-journalism/raw/refs/heads/main/DAILY-CHECK.html) · [Review queue](REVIEW.md) · [Reviewed data](site/api/v1/daily.json)
 
 Choose a reminder or one private draft per day. Each run checks one service. A reviewer verifies submitted reports before they enter the trends.
 

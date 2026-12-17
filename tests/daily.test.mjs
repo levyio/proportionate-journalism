@@ -3,7 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
-import {daily} from '../scripts/daily.mjs'
+import {daily,reviewQueue} from '../scripts/daily.mjs'
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8')
 const log=JSON.parse(read('data/outlet-log.json'))
 // Fictional fixtures only. No test performs network access.
@@ -93,4 +93,20 @@ test('the project links its direction, tasks, checks and review instructions',()
     assert.ok(read('VISION.md').includes('## '+title))
   assert.ok(read('PROGRESS.md').includes('VOLUNTEER.md#four-roles-one-evidence-trail'))
   assert.ok(read('VOLUNTEER.md').includes('## Four roles, one evidence trail'))
+})
+
+test('review queue separates live intake, independent audits and corrections',()=>{
+  const queue=fixture=>reviewQueue(daily(log,[fixture]).result)
+  const empty=reviewQueue(daily(log,[]).result)
+  assert.match(empty,/live daily issues/)
+  assert.match(empty,/No recorded decisions/)
+  const f=sample()
+  assert.match(queue(f),/Pending \| Yes \| Audit the review/)
+  f.report.audit={date:'2026-12-02',link:f.report.submission+'#issuecomment-2',decision:'confirmed'}
+  assert.equal(queue(f),empty)
+  f.report.audit.decision='disputed'
+  assert.match(queue(f),/issuecomment-2\) \| No \| Seek another independent review/)
+  f.report.decision='changes'
+  f.report.audit=null
+  assert.match(queue(f),/Pending \| No \| Audit the review · Return to the author/)
 })

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {daily} from './daily.mjs'
+import {daily,reviewQueue} from './daily.mjs'
 import {readFile,mkdir,writeFile,readdir} from 'node:fs/promises'
 import {unique,slug,mentions,summarise,grouped,listingCheck,reviewCodes} from '../site/media-core.mjs'
 import {checkRegistry, measure, byBase} from '../site/news-core.mjs'
@@ -75,6 +75,7 @@ const reports=await Promise.all(files.map(async file=>({file,report:await loadDa
 const reviewed=daily(await loadData('outlet-log.json'),reports)
 const log = inventory(reviewed.outlets, outlets, directory, rows)
 await write(index.daily,reviewed.result)
+await writeFile(new URL('../REVIEW.md',source),reviewQueue(reviewed.result))
 const labels = await loadData('listing-topics.json')
 const periods = rollup(rows, labels, outlets)
 await write('inventory.json',{version,unit:'service',coverage:'Observed divided by expected in a documented day. Null means unknown.',outlets:log})
