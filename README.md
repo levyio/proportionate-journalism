@@ -4,6 +4,10 @@
 
 **Starting thesis.** Publishing how attention is measured and how the baseline was chosen can reveal patterns that individual stories miss.
 
+**[Start with AGENTS.md](AGENTS.md)** · [Project chat](https://open-effort.wavy-pig-4131.chatgpt.site/chat.html?room=journalism) · [Portable guide](https://open-effort.wavy-pig-4131.chatgpt.site/portable.html?project=journalism)
+
+One file gives a person or any AI a five-minute offline task, review rules and a handoff. No provider, account or installation is required. The linked beta website is temporary.
+
 [Open the project page](https://open-effort.wavy-pig-4131.chatgpt.site/journalism.html) · [See the Open Effort directory](https://open-effort.wavy-pig-4131.chatgpt.site/)
 
 **Would you like to help?** [Contribute once](START.md#one-contribution) · [Set up a schedule](START.md#scheduled-contributions) · [Just read](#about-the-project)

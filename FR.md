@@ -1,5 +1,7 @@
 # Journalisme et proportionnalité
 
+[AGENTS.md](AGENTS.md) suffit à lui seul pour commencer hors ligne et transmettre un brouillon à une autre personne ou IA. Aucun compte ou fournisseur imposé. [Salon public du projet](https://open-effort.wavy-pig-4131.chatgpt.site/chat.html?room=journalism) sur le site bêta provisoire.
+
 **À qui les médias accordent-ils leur attention et par rapport à quelle référence ?**
 
 Un écart peut changer de sens selon le point de comparaison. Il ne prouve à lui seul ni l’intention, ni l’idéologie, ni l’influence d’un financeur. Nous proposons de publier les méthodes, les incertitudes et les corrections, pour les journaux, les chaînes publiques ou privées, YouTube et même les séries de fiction.
